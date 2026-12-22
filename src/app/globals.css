@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens pulled from the InvestoXpert Figma file.
+ * Tailwind v4 reads these from @theme, so `bg-brand`, `text-ink`, `font-sans`, etc. are generated automatically.
+ */
+@theme inline {
+  /* next/font exposes the self-hosted families as CSS variables on <html> */
+  --font-sans: var(--font-family-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-inter: var(--font-family-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  /* Brand */
+  --color-brand: #e51a4b;
+  --color-brand-dark: #c4123d;
+
+  /* Text */
+  --color-ink: #070a0f;
+  --color-ink-soft: #222222;
+  --color-slate: #32353b;
+  --color-muted: #717171;
+  --color-subtle: #a0a1a1;
+
+  /* Surfaces */
+  --color-line: #d9d9d9;
+  --color-line-soft: #ebe6e6;
+  --color-surface: #f7f8f8;
+  --color-surface-warm: #f4f2f1;
+  --color-surface-cool: #eff4f7;
+  --color-surface-grey: #ebebeb;
+  --color-surface-faq: #faf9f9;
+  --color-night: #0b1310;
+  --color-night-card: #0c1411;
+  --color-navy: #00060d;
+
+  /* Accents used by icons and score badges */
+  --color-success: #198838;
+
+  /* Layered card shadow from Figma (5 stacked drop shadows collapsed into 3) */
+  --shadow-card: 0 2px 4px rgb(0 0 0 / 0.1), 0 7px 7px rgb(0 0 0 / 0.09), 0 16px 10px rgb(0 0 0 / 0.05);
+  --shadow-card-sm: 0 1px 3px rgb(0 0 0 / 0.1), 0 4px 6px rgb(0 0 0 / 0.07);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
+
+@utility container-page {
+  /* 1120px content column (160px gutters at the 1440px design width) */
+  @apply mx-auto w-full max-w-[1120px] px-5 sm:px-8 xl:px-0;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
