@@ -16,8 +16,8 @@ A responsive real estate homepage built with Next.js, TypeScript and Tailwind CS
 Requires Node.js 20.9 or later and npm.
 
 ```bash
-git clone <repository-url>
-cd <project-folder>
+git clone https://github.com/Prerak-Singla0604/investoxpert-homepage.git
+cd investoxpert-homepage
 npm install
 npm run dev
 ```
